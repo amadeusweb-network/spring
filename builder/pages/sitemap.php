@@ -19,12 +19,18 @@ foreach (variable('sections') as $item) {
 echo bootstrapAndUX::colouredDiv(implode(' ', $links), cssUX::concat(bootstrapAndUX::info, 'p-3'));
 
 function itemLink($item, $text, $selected) {
-	$qs = $item ? '?at=' . $item : '';
-	$result = getLink($text, pageUrl('sitemap/' . $qs), bootstrapAndUX::buttonBg($selected == $item ? bootstrapAndUX::success : bootstrapAndUX::primary));
+	$qsPage = $item ? '?at=' . $item : '';
+	$result = getLink($text, pageUrl('sitemap/' . $qsPage), bootstrapAndUX::buttonBg($selected == $item ? bootstrapAndUX::success : bootstrapAndUX::primary) . ' m-1 d-inline-block');
 	if ($selected == $item) {
 		$text = '<i class="fa fa-arrow-down-short-wide"></i>';
-		$qs .= ($qs ? '&' : '?') . 'reverse=1';
-		$result .= ' ' . getLink($text, pageUrl('sitemap/' . $qs) . NOFOLLOWSUFFIX, bootstrapAndUX::buttonBg(getQueryParameter('reverse') ? bootstrapAndUX::danger : bootstrapAndUX::warning));
+		$qsSeparator = $qsPage ? '&' : '?';
+		$qs = $qsPage . $qsSeparator . 'reverse=1';
+		if (getQueryParameter('mobile')) $qs .= '&mobile=1';
+		$result .= ' ' . getLink($text, pageUrl('sitemap/' . $qs) . NOFOLLOWSUFFIX, bootstrapAndUX::buttonBg(getQueryParameter('reverse') ? bootstrapAndUX::danger : bootstrapAndUX::warning) . ' m-1 d-inline-block');
+		$qs = $qsPage . $qsSeparator;
+		if (getQueryParameter('reverse')) $qs .= 'reverse=1&';
+		$mobile = '<i class="fa fa-mobile-retro"></i>';
+		$result .= ' ' . getLink($mobile, pageUrl('sitemap/' . $qs . 'mobile=1') . NOFOLLOWSUFFIX, bootstrapAndUX::buttonBg(getQueryParameter('mobile') ? bootstrapAndUX::danger : bootstrapAndUX::warning) . ' m-1 d-inline-block');
 	}
 	return $result;
 }
@@ -61,15 +67,13 @@ function recurseList($fol, $base, $node, $baseSno, &$items) {
 
 	$ix = 1;
 	foreach ($files as $item) {
-		$sno = $baseSno . $ix++;
+		$SNo = $baseSno . $ix++;
 		$name = substr($base, 0, -1);
 		$title = humanize($item == 'home' ? textUtil::last($base) : $item);
-		$items[$sno] = [
-			'SNo' => $sno,
-			'Page' => getLink($title, pageUrl($node . ($item != 'home' ? $item : ''))),
-			'In' => substr($baseSno, 0, -1),
-			'Locate' => getLink($name, pageUrl('sitemap/?at=' . $name) . NOFOLLOWSUFFIX),
-		];
+		$Page = getLink($title, pageUrl($node . ($item != 'home' ? $item : '')));
+		$In = substr($baseSno, 0, -1);
+		$Location = getLink($name, pageUrl('sitemap/?at=' . $name) . NOFOLLOWSUFFIX);
+		$items[$SNo] = getQueryParameter('mobile') ? compact('Page', 'Location', 'SNo') : compact('SNo', 'Page', 'In', 'Location');
 	}
 
 	foreach ($folders as $item)

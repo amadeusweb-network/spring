@@ -8,14 +8,16 @@
 
 #at	from
 
-amadeusweb/www	https://github.com/amadeusweb-sites/www.git
+dawn/root/www	https://github.com/amadeusweb-network/www.git
 
-networks/action/www	https://github.com/actionparty-in/www.git
-networks/joyfulearth/www	https://github.com/amadeusweb-sites/joyfulearth.git
+|dawn/care/www	https://github.com/amadeusweb-sites/care.git
+dawn/media/www	https://github.com/amadeusweb-sites/media.git
 
-hub/missions/www	https://github.com/amadeusweb-network/missions.git
-hub/homes/www	https://github.com/amadeusweb-network/homes.git
-hub/biz/www	https://github.com/amadeusweb-network/biz.git
+dawn/missions/www	https://github.com/amadeusweb-sites/missions.git
+dawn/people/www	https://github.com/amadeusweb-sites/people.git
 
-sites/aztras/www	https://github.com/amadeusweb-members/aztras.git
-sites/spanda/www	https://github.com/amadeusweb-members/spanda.git
+dawn/places/www	https://github.com/actionparty-in/www.git
+dawn/places/tn/www	https://github.com/actionparty-in/www.git
+
+|businesses/*	
+|movements/*
