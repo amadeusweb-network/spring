@@ -20,6 +20,7 @@ function did_site_render_page() {
 
 	runFeature(features::explore);
 	variables([
+		'show-loop-only' => true,
 		'domains-to-loop' => [domain::$current],
 	]);
 	network_menu(function($item) { showSite($item); });

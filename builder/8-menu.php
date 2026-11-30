@@ -457,6 +457,11 @@ function twoLevelMenu($items, $topName) {
 			if (is_string($item) && startsWith($item, MENUGROUP)) {
 				echo '			<li class="' . $itemClass . '">' . substr($item, 1) . '</li>' . NEWLINE;
 				continue;
+			} else if (is_array($item)) {
+				$text = $item['text'];
+				if ($wrapTextInADiv) $text = '<div>' . $text . $topLevelAngle . '</div>';
+				echo '			<li class="' . $itemClass . ' ' . $subMenuClass . '">' . getLink($text, $item['link'], $anchorClass, true) . '</li>' . NEWLINE;
+				continue;
 			}
 
 			$site = site::cast($item);

@@ -7,16 +7,21 @@ function network_menu($renderFn = false) {
 	if (variable(VARDAWNMenu) === BOOLNoString) return;
 
 	$all = [];
-	foreach (domain::$known as $d) {
+	$domains = variableOr('domains-to-loop', domain::$all);
+	$show = variable('show-loop-only') ? $domains : domain::$known;
+	foreach ($show as $d) {
 		$item = domain::cast($d);
 		if ($wantsRender && !$item->isCurrent && $item->only) continue;
-		$all[] = site::getInfo($item->mainSites[0], $item);
+		$site = site::getInfo($item->mainSites[0], $item);
+		if ($site) $all[] = $site;
+		else if (domain::isDebugging()) showDebugging('Missing Domain', $item->mainSites[0]);
 	}
 
-	$all[] = site::getInfo('spring', null); //only here null is allowed
+	if (!variable('show-loop-only'))
+		$all[] = site::getInfo('spring', null); //only here null is allowed
+
 	$items = [NETWORKABBR . ' DOMAINS' => $all];
 
-	$domains = variableOr('domains-to-loop', domain::$all);
 	foreach ($domains as $d) {
 		$item = domain::cast($d);
 
@@ -28,7 +33,8 @@ function network_menu($renderFn = false) {
 		foreach ($wantsRender ? [] : $item->mainSites as $slug) {
 			if (!is_dir(ALLSITESROOT . $slug)) continue;
 			$item->prepareMainSite($slug);
-			$these[] = site::getInfo($slug, $item);
+			$site = site::getInfo($slug, $item);
+			if ($site) $these[] = $site;
 		}
 
 		if (!$wantsRender)

@@ -26,6 +26,11 @@ function showSite($allItems) {
 		}
 		if (!is_array($items)) $items = [$items];
 		foreach ($items as $ix => $item) {
+			if (is_array($item)) {
+				echo getLink($item['text'], $item['link']) . NEWLINE;
+				continue;
+			}
+
 			$site = site::cast($item);
 			if ($lite) {
 				$sites[] = $site->asItem($urlKey, $menu);

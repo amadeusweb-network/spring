@@ -66,6 +66,7 @@ class domain {
 
 	public function getSites($folder = '') {
 		$items = [];
+		if (variable('show-loop-only')) $items[] = ['text' => 'View Sites', 'link' => $this->getBaseInfo($folder)];
 		if ($folder) $folder .= '/';
 
 		$search = _skipNodeFiles(scandir(ALLSITESROOT . $this->folder . $folder), ONLYFOLDERS);
