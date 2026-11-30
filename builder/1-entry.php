@@ -139,7 +139,7 @@ function before_bootstrap() {
 	
 	variable('port', $port != $testMobile ? ':' . $port : '');
 
-	variable(VARLocal, $local = startsWith($_SERVER['HTTP_HOST'], 'localhost'));
+	variable(site::local, $local = startsWith($_SERVER['HTTP_HOST'], 'localhost'));
 
 	variable('app', $spring = $local && !$isMobile ? getUrlFrom('spring') : getUrlFrom('spring', 'live-url'));
 

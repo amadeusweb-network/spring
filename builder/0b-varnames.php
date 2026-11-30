@@ -3,10 +3,7 @@ function bool_r(bool $value) {
 	return ($value ? 'true (yes)' : 'false (no)') . ' type: bool';
 }
 
-DEFINE('VARLocal', 'local');
-function is_local() { return variable(VARLocal); }
-
-DEFINE('VARLive', 'live');
+function is_local() { return variable(site::local); }
 function is_live() { return !is_local(); }
 
 function is_spring() { return contains(SITEPATH, 'spring'); }

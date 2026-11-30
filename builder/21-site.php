@@ -61,16 +61,17 @@ class site {
 	}
 
 	static function is_local($where = self::auto) {
-		return ($where == self::auto && is_local()) || $where == VARLocal;
+		return ($where == self::auto && is_local()) || $where == self::local;
 	}
 
 	static function urlKey($where = self::auto) {
-		return (self::is_local($where) ? VARLocal : VARLive) . '-url';
+		return (self::is_local($where) ? self::local : self::live) . self::urlSuffix;
 	}
 
 	const auto = 'auto';
-	const local = 'local-url';
-	const live = 'live-url';
+	const local = 'local';
+	const live = 'live';
+	const urlSuffix = '-url';
 
 	public string $siteName;
 	public string $byline;

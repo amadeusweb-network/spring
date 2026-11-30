@@ -8,7 +8,7 @@ function network_menu($renderFn = false) {
 
 	$all = [];
 	$domains = variableOr('domains-to-loop', domain::$all);
-	$show = variable('show-loop-only') ? $domains : domain::$known;
+	$show = variable('show-loop-only') ? $domains : ($wantsRender ? [domain::$current] : domain::$known);
 	foreach ($show as $d) {
 		$item = domain::cast($d);
 		if ($wantsRender && !$item->isCurrent && $item->only) continue;
@@ -17,7 +17,7 @@ function network_menu($renderFn = false) {
 		else if (domain::isDebugging()) showDebugging('Missing Domain', $item->mainSites[0]);
 	}
 
-	if (!variable('show-loop-only'))
+	if (!variable('show-loop-only') && !$wantsRender)
 		$all[] = site::getInfo('spring', null); //only here null is allowed
 
 	$items = [NETWORKABBR . ' DOMAINS' => $all];

@@ -32,7 +32,7 @@ function setup_cdn($fol = CDNAUTO, $local = true, $live = true) {
 		if ($live === true)
 			$cdn .= $fol;
 		else
-			$cdn = str_replace($prefix = 'https://', $prefix . $live, variable(VARLive . '-url'));
+			$cdn = str_replace($prefix = 'https://', $prefix . $live, variable(site::live . site::urlSuffix));
 	}
 	DEFINE('SITECDNPATH', ROOTCDNPATH . $fol);
 	variable('cdn', $cdn);
