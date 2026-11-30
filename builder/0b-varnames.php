@@ -11,7 +11,6 @@ function is_live() { return !is_local(); }
 
 function is_spring() { return contains(SITEPATH, 'spring'); }
 
-DEFINE('VARUsePreview', 'use-preview');
 define('VARUseAmadeusWeb', '--use-amadeusweb');
 
 DEFINE('VAREMPTY', '');
@@ -113,9 +112,9 @@ DEFINE('VARWantsNoEngageBox', '<!--no-engage-box-->');
 DEFINE('VARGithubRepo', 'github-repo');
 DEFINE('VARChatraID', 'ChatraID');
 DEFINE('VARGoogleAnalytics', 'google-analytics');
+
 function notSetOrNotLive($var) {
 	if (!variable($var) || is_local()) return true;
-	if (variable(VARUsePreview) && variable(VARLive) === false) return true;
 	return false;
 }
 

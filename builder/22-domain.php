@@ -197,15 +197,13 @@ class domain {
 		$this->subFolders = $subFolders;
 	}
 
-	public function getBaseInfo($folder, $where = 'auto') {
-		$local = ($where == 'auto' && is_local()) || $where == VARLocal;
-		$format = $local ? $this->localBase : $this->liveBase;
+	public function getBaseInfo($folder, $where = site::auto) {
+		$format = site::is_local($where) ? $this->localBase : $this->liveBase;
 		return replaceItems($format, ['subfol' => $folder], WRAPREPLACE);
 	}
 
-	public function getSiteInfo($folder, $site, $where = 'auto') {
-		$local = ($where == 'auto' && is_local()) || $where == VARLocal;
-		$format = $local ? $this->local : $this->live;
+	public function getSiteInfo($folder, $site, $where = site::auto) {
+		$format = site::is_local($where) ? $this->local : $this->live;
 		return replaceItems($format, ['subfol' => $folder, 'site' => $site], WRAPREPLACE);
 	}
 }

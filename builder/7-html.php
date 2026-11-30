@@ -765,6 +765,10 @@ class bootstrapAndUX extends builderBase {
 		return tagUX::tag(tagUX::Div, 'my-1 p-2 bg-' . $color, $id, $text);
 	}
 
+	const space = ' m-1 p-1';
+	const large = ' btn-lg';
+	const largeSpace = self::space . self::large;
+
 	static function factory($yesColor, $noColor, $type = 'btn') {
 		if (!in_array($type, ['btn', 'btn-lg', 'btn-outline'])) throw new ErrorException(__METHOD__ . ' has unsupported $type: ' . $type); //dbc on the way in
 		return (new bootstrapAndUX())->setValue('yes', $yesColor)->setValue('no', $noColor)->setValue('type', $type);
@@ -776,10 +780,10 @@ class bootstrapAndUX extends builderBase {
 		return self::button($color) . $suffix;
 	}
 
-	static function buttonBg($color) { return cssUX::concat('bg-' . $color, cssUX::m1, cssUX::p2, $color == self::warning ? cssUX::light : cssUX::dark); }
-	static function button($color) { return 'btn btn-' . $color; }
-	static function buttonOutline($color) { return 'btn btn-outline-' . $color; }
-	static function buttonLarge($color) { return 'btn btn-lg btn-' . $color; }
+	static function buttonBg($color, $append = '') { return cssUX::concat('bg-' . $color, cssUX::m1, cssUX::p2, $color == self::warning ? cssUX::light : cssUX::dark) . $append; }
+	static function button($color, $append = '') { return 'btn btn-' . $color . $append; }
+	static function buttonOutline($color, $append = '') { return 'btn btn-outline-' . $color . $append; }
+	static function buttonLarge($color, $append = '') { return 'btn btn-lg btn-' . $color . $append; }
 }
 
 class linkBuilder extends builderBase {

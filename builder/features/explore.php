@@ -1,7 +1,6 @@
 <?php
 function showSite($allItems) {
 	echo tagUX::tagStart(tagUX::Div, cssUX::CenterContainer);
-	$urlKey = _getUrlKeySansPreview();
 	$slim = nodeIs(SITEHOME) || variableOr('slim', getQueryParameter('slim'));
 	$boxes = variableOr('boxes', getQueryParameter('boxes'));
 	if ($boxes) { $slim = false; }
@@ -33,11 +32,11 @@ function showSite($allItems) {
 
 			$site = site::cast($item);
 			if ($lite) {
-				$sites[] = $site->asItem($urlKey, $menu);
+				$sites[] = $site->asItem(site::auto, $menu);
 				continue;
 			}
 
-			$link = $site->getUrl($urlKey);
+			$link = $site->getUrl();
 			$img = ($imgBase = $site->assetUrl . $site->key) . '-logo.png';
 
 			if ($boxes) {

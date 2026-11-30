@@ -1,6 +1,4 @@
 <?php
-getSiteUrlKey(); //get only needed for testing which should come soon
-
 $relativePath = substr(SITEPATH, strlen(ALLSITESROOT));
 $file = 'site';
 $prefix = site::getPrefix($relativePath, $file);
@@ -26,7 +24,7 @@ variables([
 	'showIn' => isset($siteVars['showIn']) ? $siteVars['showIn'] : false,
 ]);
 
-if (contains($url = $siteVars[variable(SITEURLKEY)], 'localhost'))
+if (contains($url = $siteVars[site::urlKey()], 'localhost'))
 	$url = replaceItems($url, ['localhost' => 'localhost' . variable('port')]);
 
 if (hasPageParameter('health')) die('<span style="background-color: #cbfecb; padding: 10px;">Works!: ' . $url . '</span>');

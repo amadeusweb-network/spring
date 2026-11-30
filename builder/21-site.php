@@ -60,6 +60,15 @@ class site {
 		return $f . '_';
 	}
 
+	static function is_local($where = self::auto) {
+		return ($where == self::auto && is_local()) || $where == VARLocal;
+	}
+
+	static function urlKey($where = self::auto) {
+		return (self::is_local($where) ? VARLocal : VARLive) . '-url';
+	}
+
+	const auto = 'auto';
 	const local = 'local-url';
 	const live = 'live-url';
 
@@ -108,7 +117,7 @@ class site {
 
 		$this->assetUrl = $use
 			? $domain->getBaseInfo($this->parentFolder) . $this->folder . '/'
-			: $this->getUrl(_getUrlKeySansPreview());
+			: $this->getUrl();
 
 		return $this;
 	}
@@ -124,8 +133,14 @@ class site {
 		];
 	}
 
-	function getUrl(string $key) {
-		return $key == self::local ? $this->localUrl : $this->liveUrl;
+	function getUrl(string $where = self::auto) {
+		return self::is_local($where) ? $this->localUrl : $this->liveUrl;
+	}
+
+	private const image = '<img src="%src%-%what%.png" %attrs% />';
+
+	function getImage($what = 'icon', $attrs = 'width="40"') {
+		return replaceItems(self::image, ['src' => $this->assetUrl . $this->key, 'what' => $what, 'attrs' => $attrs], WRAPREPLACE);
 	}
 
 	static function getInfo($relativePath, domain $domain = null) : site | bool {
@@ -149,18 +164,16 @@ class site {
 		if (count(domain::$all)) variable($key, $site);
 		return $site;
 	}
-
 }
 
 function getSiteLink($relativePath, domain $domain) {
 	$site = site::getInfo($relativePath, $domain);
 	if (!$site) return 'missing: ' . $relativePath;
-	return getLink($site->siteName, $site->getUrl(_getUrlKeySansPreview()));
+	return getLink($site->siteName, $site->getUrl());
 }
 
-function getUrlFrom($relativePath, $urlKey = false) {
-	if (!$urlKey) $urlKey = _getUrlKeySansPreview();
+function getUrlFrom($relativePath, $where = site::auto) {
 	$result = site::getInfo($relativePath, null); //assumes already set in dawn menu
 	if (!$result) return '#missing-' . $relativePath;
-	return $result->getUrl($urlKey);
+	return $result->getUrl($where);
 }

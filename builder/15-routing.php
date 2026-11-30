@@ -4,36 +4,6 @@ DEFINE('DOMAINKEY', 'showIn');
 
 DEFINE('SITEURLKEY', 'site-url-key'); //typo proof
 
-function _getUrlKeySansPreview() {
-	return (is_local() ? VARLocal : VARLive) . '-url';
-}
-
-function getSiteUrlKey() {
-	$usePreview = variableOr(VARUsePreview, false);
-	$local = is_local(); //this is now in before_bootstrap
-
-	//NOTE: tests preview urls locally
-	//$local = false; $preview = true;
-
-	if (!$usePreview) {
-		$result = ($local ? VARLocal : VARLive) . '-url';
-		variable(SITEURLKEY, $result);
-		return $result;
-	}
-
-	$live = is_live();
-	$testSafeHost = variableOr('testingHost', $_SERVER['HTTP_HOST']);
-	$preview = hasVariable('preview') ? variable('preview') :
-		($local ? !$live : contains($testSafeHost, 'preview'));
-
-	$result = ($local ? 'local-' : 'live-') . ($preview ? 'preview-' : '') . 'url';
-	//showDebugging('ROUTING', ['key' => $result, VARLive => $live, VARLocal => $local, 'preview' => $preview ]);
-
-	variable('preview', $preview);
-	variable(SITEURLKEY, $result);
-	return $result;
-}
-
 function wants_only_content($ctaCheck = true) {
 	$result = getQueryParameter(VARQueryContent);
 	if ($ctaCheck AND getQueryParameter('cta'))
@@ -57,7 +27,7 @@ function setup_cdn($fol = CDNAUTO, $local = true, $live = true) {
 		$cdn .= $fol;
 	} else {
 		if ($live === false) return;
-		$url = site::getInfo(domain::$current->mainSites[0], domain::$current)->getUrl(_getUrlKeySansPreview());
+		$url = site::getInfo(domain::$current->mainSites[0], domain::$current)->getUrl();
 		$cdn = str_replace('//', '//cdn.', $url);
 		if ($live === true)
 			$cdn .= $fol;

@@ -402,8 +402,6 @@ function flatMenu($items, $name) {
 	echo '<li class="' . $itemClass . ' ' . $subMenuClass . '"><a class="' . $anchorClass . $menuClass . '">' . $name . '</a>' . NEWLINES2;
 	echo '	<ul class="' . $ulClass . '">' . NEWLINE;
 
-	$urlKey = _getUrlKeySansPreview();
-	
 	foreach ($items as $item) {
 		if ($item === null) continue;
 		if (is_string($item)) {
@@ -416,7 +414,7 @@ function flatMenu($items, $name) {
 		$site = site::cast($item);
 		$name = $site->name;
 		if ($wrapTextInADiv) $name = '<div>' . $name . $topLevelAngle . '</div>';
-		echo '			<li class="' . $itemClass . ' ' . $subMenuClass . '">' . getLink($name, $site->getUrl($urlKey), $anchorClass, true) . '</li>' . NEWLINE;
+		echo '			<li class="' . $itemClass . ' ' . $subMenuClass . '">' . getLink($name, $site->getUrl(), $anchorClass, true) . '</li>' . NEWLINE;
 	}
 
 	echo '	</ul>' . NEWLINES2;
@@ -434,8 +432,6 @@ function twoLevelMenu($items, $topName) {
 	echo '<li class="' . $itemClass . ' ' . $subMenuClass . '"><a class="' . $anchorClass . $menuClass . '">' . $topName . '</a>' . NEWLINES2;
 	echo '	<ul class="' . $ulClass . '">' . NEWLINE;
 
-	$urlKey = _getUrlKeySansPreview();
-
 	foreach ($items as $name => $subItems) {
 		if ($subItems == MENUSEPARATOR) {
 			echo '	<li class="menu-break"><hr></li>' . NEWLINE;
@@ -444,7 +440,7 @@ function twoLevelMenu($items, $topName) {
 			$site = site::cast($item);
 			$subName = $site->name;
 			if ($wrapTextInADiv) $subName = '<div>' . $subName . $topLevelAngle . '</div>';
-			echo '			<li class="' . $itemClass . ' ' . $subMenuClass . '">' . getLink($subName, $site->getUrl($urlKey), $anchorClass, true) . '</li>' . NEWLINE;
+			echo '			<li class="' . $itemClass . ' ' . $subMenuClass . '">' . getLink($subName, $site->getUrl(), $anchorClass, true) . '</li>' . NEWLINE;
 			continue;
 		}
 
@@ -467,7 +463,7 @@ function twoLevelMenu($items, $topName) {
 			$site = site::cast($item);
 			$subName = $site->name;
 			if ($wrapTextInADiv) $subName = '<div>' . $subName . $topLevelAngle . '</div>';
-			echo '			<li class="' . $itemClass . ' ' . $subMenuClass . '">' . getLink($subName, $site->getUrl($urlKey), $anchorClass, true) . '</li>' . NEWLINE;
+			echo '			<li class="' . $itemClass . ' ' . $subMenuClass . '">' . getLink($subName, $site->getUrl(), $anchorClass, true) . '</li>' . NEWLINE;
 		}
 
 		echo '	</ul>' . NEWLINES2;

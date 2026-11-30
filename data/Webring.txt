@@ -1,16 +1,12 @@
 ~Core
-amadeusweb/people/imran
-amadeusweb/www
+dawn/team/imran
+dawn/root/www
 spring
 
 ~Shasa
-amadeusweb/shasa/ganymede
-amadeusweb/shasa/goodness
+dawn/root/shasa/ganymede
+dawn/root/shasa/goodness
 
 ~Domains
-missions/www
-homes/www
-
-~Other
-sites/aztras/www
-sites/spanda/www
+dawn/missions/www
+dawn/people/www

@@ -369,7 +369,6 @@ function siteWidgets() {
 		$op[] = str_replace('[WHAT]', 'network', $start);
 		$op[] = $h4 . networkLink() . '</h4>' . BRNL;
 
-		$urlKey = _getUrlKeySansPreview();
 		$brYes = _useAltFooterDesign() ? NEWLINE : BRNL;
 		foreach ($sites as $ix => $item) {
 			if (is_string($item)) {
@@ -377,8 +376,8 @@ function siteWidgets() {
 				continue;
 			}
 			$site = site::cast($item);
-			$op[] = getLink('<img src="' . $site->getUrl($urlKey, true) . $site->key . '-icon.png" height="28" class="me-2" /> ' . $site->siteName, $site->getUrl($urlKey),
-					'btn bg-light btn-outline-success m-1', true) . $brYes;
+			$op[] = getLink($site->getImage('icon', 'height="28" class="me-2"') . ' ' . $site->siteName, $site->getUrl(),
+				bootstrapAndUX::buttonOutline(bootstrapAndUX::success, ' bg-light m-1'), true) . $brYes;
 		}
 		$op[] = '</div>'; $op[] = '';
 	}

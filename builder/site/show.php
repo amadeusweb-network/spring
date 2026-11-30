@@ -1,5 +1,4 @@
 <?php
-getSiteUrlKey();
 runFrameworkFile('site/network');
 
 setTheme();
