@@ -69,7 +69,12 @@ class domain {
 		if (variable('show-loop-only')) $items[] = ['text' => 'View Sites', 'link' => $this->getBaseInfo($folder)];
 		if ($folder) $folder .= '/';
 
-		$search = _skipNodeFiles(scandir(ALLSITESROOT . $this->folder . $folder), ONLYFOLDERS);
+		if (!disk_is_dir($path = ALLSITESROOT . $this->folder . $folder)) {
+			showDebugging('getSites() - folder missing: ', $path);
+			return [];
+		}
+
+		$search = _skipNodeFiles(scandir($path), ONLYFOLDERS);
 
 		foreach ($search as $item) {
 			$site = site::getInfo($where = $this->folder . $folder . $item, $this);
@@ -90,6 +95,19 @@ class domain {
 		if (!is_local()) showDebugging('nice try', 'illegal operation', PleaseDie);
 		$file = str_replace('.tsv', '.gen.tsv', self::$sitesFile);
 		file_put_contents($file, implode(NEWLINE, self::$sites));
+	}
+
+	function saveEntry() {
+		if (!is_local()) showDebugging('nice try', 'illegal operation', PleaseDie);
+		$file = ALLSITESROOT . $this->mainSites[0] . '/sites==.php';
+		$op = ['<?php', 'return ['];
+		foreach ($this->subFolders as $fol) {
+			$fols = _skipExcludedFiles(disk_scandir(ALLSITESROOT . $this->folder . '/' . $fol), EXCLUDENAMES, ONLYFOLDERS);
+			$op[] = "	'" . $fol . "' => ['" . implode("', '", $fols) . "'],";
+		}
+		$op[] = '];';
+		file_put_contents($file, implode(NEWLINE, $op));
+		echo colors::div('saved Entries: '  . $file, colors::warning) . BRNL;
 	}
 
 	static function mainSiteRelpath() {

@@ -113,11 +113,11 @@ class site {
 	}
 	
 	function linkDomain(domain $domain = null) {
-		$use = is_live() && $domain && $this->folder != 'www' && !contains($domain->folder, $this->parentFolder);
+		$use = is_live() && $domain;
 		if (domain::isDebugging(4) && $use) showDebugging('linkDomain()', [$this->path, $this->parentFolder, $this, $domain], PleaseDie, IncludeTrace);
 
 		$this->assetUrl = $use
-			? $domain->getBaseInfo($this->parentFolder) . $this->folder . '/'
+			? $domain->getBaseInfo($this->folder == 'www' ? 'www' : $this->parentFolder) . ($this->folder == 'www' ? '' : $this->folder . '/')
 			: $this->getUrl();
 
 		return $this;

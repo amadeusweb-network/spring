@@ -773,7 +773,7 @@ class buttons {
 	const large = ' btn-lg';
 	const largeSpace = self::space . self::large;
 
-	static function buttonBg($color, $append = '') { return cssUX::concat('bg-' . $color, cssUX::m1, cssUX::p2, $color == self::warning ? cssUX::light : cssUX::dark) . $append; }
+	static function buttonBg($color, $append = '') { return cssUX::concat('bg-' . $color, cssUX::m1, cssUX::p2, $color == colors::warning ? cssUX::light : cssUX::dark) . $append; }
 	static function button($color, $append = '') { return 'btn btn-' . $color . $append; }
 	static function buttonOutline($color, $append = '') { return 'btn btn-outline-' . $color . $append; }
 	static function buttonLarge($color, $append = '') { return 'btn btn-lg btn-' . $color . $append; }
