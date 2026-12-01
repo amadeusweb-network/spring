@@ -367,7 +367,7 @@ function prepareLinks($output) {
 	$output = str_replace('#utm', '?utm_source=' . variable(VARSafeName) . $campaign, $output);
 
 
-	$output = bootstrapAndUX::toButtons($output);
+	$output = buttons::toButtons($output);
 	$output = replaceHtmlShortcuts($output);
 
 	$output = replaceItems($output, ['/class' => '', 'class' => '" class="', ], '~');
@@ -716,11 +716,18 @@ function specialLinkVars($item) {
 	return compact('url', 'name', 'type');
 }
 
-class bootstrapAndUX extends builderBase {
+class colors {
 	const primary = 'primary'; const secondary = 'secondary'; const info = 'info';
 	const success = 'success'; const warning = 'warning'; const danger = 'danger';
 	const colors = [self::primary, self::secondary, self::info, self::success, self::warning, self::danger];
 
+
+	static function div($text, $color, $id = '') {
+		return tagUX::tag(tagUX::Div, 'my-1 p-2 bg-' . $color, $id, $text);
+	}
+}
+
+class buttons {
 	const namedButtons = [
 		'DOWNLOAD' => 'btn btn-lg btn-primary" target="_blank',
 		'SITE' => 'btn btn-info',
@@ -741,7 +748,7 @@ class bootstrapAndUX extends builderBase {
 		if (count(self::$buttonVars) == 0) {
 			$btn = 'BTN'; $bigBtn = 'BTNLARGE';
 			$start = '" class="m-1 ';
-			foreach (self::colors as $color) {
+			foreach (colors::colors as $color) {
 				$colorUpper = strtoupper($color);
 				self::$buttonVars[$btn . $colorUpper] = $start . self::button($color);
 				self::$buttonVars[$btn . 'OUTLINE' . $colorUpper] = $start . self::buttonOutline($color);
@@ -761,29 +768,28 @@ class bootstrapAndUX extends builderBase {
 		return replaceItems($html, self::buttonVars());
 	}
 
-	static function colouredDiv($text, $color, $id = '') {
-		return tagUX::tag(tagUX::Div, 'my-1 p-2 bg-' . $color, $id, $text);
-	}
-
+	const inlineBlock = ' m-1 d-inline-block';
 	const space = ' m-1 p-1';
 	const large = ' btn-lg';
 	const largeSpace = self::space . self::large;
-
-	static function factory($yesColor, $noColor, $type = 'btn') {
-		if (!in_array($type, ['btn', 'btn-lg', 'btn-outline'])) throw new ErrorException(__METHOD__ . ' has unsupported $type: ' . $type); //dbc on the way in
-		return (new bootstrapAndUX())->setValue('yes', $yesColor)->setValue('no', $noColor)->setValue('type', $type);
-	}
-
-	function yesNobutton($condition, $suffix = '') {
-		$type = $this->getSetting('type');
-		$color = $this->getSetting($condition ? 'yes' : 'no');
-		return self::button($color) . $suffix;
-	}
 
 	static function buttonBg($color, $append = '') { return cssUX::concat('bg-' . $color, cssUX::m1, cssUX::p2, $color == self::warning ? cssUX::light : cssUX::dark) . $append; }
 	static function button($color, $append = '') { return 'btn btn-' . $color . $append; }
 	static function buttonOutline($color, $append = '') { return 'btn btn-outline-' . $color . $append; }
 	static function buttonLarge($color, $append = '') { return 'btn btn-lg btn-' . $color . $append; }
+}
+
+class buttonSet extends builderBase {
+	static function factory($yesColor, $noColor, $type = 'btn') {
+		if (!in_array($type, ['btn', 'btn-lg', 'btn-outline'])) throw new ErrorException(__METHOD__ . ' has unsupported $type: ' . $type); //dbc on the way in
+		return (new buttonSet())->setValue('yes', $yesColor)->setValue('no', $noColor)->setValue('type', $type);
+	}
+
+	function yesNo($condition, $suffix = '') {
+		$type = $this->getSetting('type');
+		$color = $this->getSetting($condition ? 'yes' : 'no');
+		return buttons::button($color) . $suffix;
+	}
 }
 
 class linkBuilder extends builderBase {
@@ -837,7 +843,7 @@ class linkBuilder extends builderBase {
 		if (in_array('new-tab', $do))
 			$result->target = true;
 
-		foreach (bootstrapAndUX::colors as $color) {
+		foreach (colors::colors as $color) {
 			$break = true;
 			if (in_array('btn-' . $color, $do))
 				$result->btn($color);

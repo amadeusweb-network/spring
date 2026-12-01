@@ -16,21 +16,21 @@ foreach (variable('sections') as $item) {
 	$links[] = itemLink($item, humanize($item), $selected);
 	if (!$at) recurseList(SITEPATH . '/' . $item . '/', $item . '/', '', $ix++ . '.', $items);
 }
-echo bootstrapAndUX::colouredDiv(implode(' ', $links), cssUX::concat(bootstrapAndUX::info, 'p-3'));
+echo colors::div(implode(' ', $links), cssUX::concat(colors::info, 'p-3'));
 
 function itemLink($item, $text, $selected) {
 	$qsPage = $item ? '?at=' . $item : '';
-	$result = getLink($text, pageUrl('sitemap/' . $qsPage), bootstrapAndUX::buttonBg($selected == $item ? bootstrapAndUX::success : bootstrapAndUX::primary) . ' m-1 d-inline-block');
+	$result = getLink($text, pageUrl('sitemap/' . $qsPage), buttons::buttonBg($selected == $item ? colors::success : colors::primary, buttons::inlineBlock));
 	if ($selected == $item) {
 		$text = '<i class="fa fa-arrow-down-short-wide"></i>';
 		$qsSeparator = $qsPage ? '&' : '?';
 		$qs = $qsPage . $qsSeparator . 'reverse=1';
 		if (getQueryParameter('mobile')) $qs .= '&mobile=1';
-		$result .= ' ' . getLink($text, pageUrl('sitemap/' . $qs) . NOFOLLOWSUFFIX, bootstrapAndUX::buttonBg(getQueryParameter('reverse') ? bootstrapAndUX::danger : bootstrapAndUX::warning) . ' m-1 d-inline-block');
+		$result .= ' ' . getLink($text, pageUrl('sitemap/' . $qs) . NOFOLLOWSUFFIX, buttons::buttonBg(getQueryParameter('reverse') ? colors::danger : colors::warning, buttons::inlineBlock));
 		$qs = $qsPage . $qsSeparator;
 		if (getQueryParameter('reverse')) $qs .= 'reverse=1&';
 		$mobile = '<i class="fa fa-mobile-retro"></i>';
-		$result .= ' ' . getLink($mobile, pageUrl('sitemap/' . $qs . 'mobile=1') . NOFOLLOWSUFFIX, bootstrapAndUX::buttonBg(getQueryParameter('mobile') ? bootstrapAndUX::danger : bootstrapAndUX::warning) . ' m-1 d-inline-block');
+		$result .= ' ' . getLink($mobile, pageUrl('sitemap/' . $qs . 'mobile=1') . NOFOLLOWSUFFIX, buttons::buttonBg(getQueryParameter('mobile') ? colors::danger : colors::warning, buttons::inlineBlock));
 	}
 	return $result;
 }

@@ -377,7 +377,7 @@ function siteWidgets() {
 			}
 			$site = site::cast($item);
 			$op[] = getLink($site->getImage('icon', 'height="28" class="me-2"') . ' ' . $site->siteName, $site->getUrl(),
-				bootstrapAndUX::buttonOutline(bootstrapAndUX::success, ' bg-light m-1'), true) . $brYes;
+				buttons::buttonOutline(colors::success, ' bg-light m-1'), true) . $brYes;
 		}
 		$op[] = '</div>'; $op[] = '';
 	}

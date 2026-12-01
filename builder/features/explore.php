@@ -74,7 +74,7 @@ function showSite($allItems) {
 			$introduction = disk_file_exists($file)
 				? renderSET::create(renderSET::default, false, $id)->excerpt()
 					->render($file, [VARWrapInSection => true, replacer::replaces => ['url' => $link]])
-				: bootstrapAndUX::colouredDiv('Not found: ' . substr($file, strlen(ALLSITESROOT)), bootstrapAndUX::warning, $id);
+				: colors::div('Not found: ' . substr($file, strlen(ALLSITESROOT)), colors::warning, $id);
 
 			echo '<hr><h5 class="mb-1">Introduction</h5>' . NEWLINE
 				. tagUX::tag(tagUX::Div, 'p-3 rounded-3 introduction', $id . '-div', $introduction);

@@ -143,8 +143,8 @@ function before_bootstrap() {
 
 	variable('app', $spring = $local && !$isMobile ? getUrlFrom('spring') : getUrlFrom('spring', 'live-url'));
 
-	addNetworkUrl(SITEROOT, getUrlFrom('amadeusweb/www'));
-	addNetworkUrl(SITEIMRAN, getUrlFrom('amadeusweb/people/imran'));
+	addNetworkUrl(SITEROOT, getUrlFrom('dawn/root/www'));
+	addNetworkUrl(SITEIMRAN, getUrlFrom('dawn/root/team/imran'));
 	addNetworkUrl(SITESPRING, getUrlFrom('spring'));
 	//NOTE: no more self hosted. //TODO: HI: allow
 	variable('app-themes', $spring . 'themes/');
@@ -381,7 +381,7 @@ function _credits($pre = '', $return = false) {
 
 	$result = $pre . 'Powered by' . getLink($img, getSpecialUrl('root') . $utm, 'd-inline-block', true) . NEWLINE;
 	if (!$skipBranding)
-		$result .= getLink('Request a Service', getSpecialUrl('signup') . $utm, bootstrapAndUX::button(bootstrapAndUX::primary));
+		$result .= getLink('Request a Service', getSpecialUrl('signup') . $utm, buttons::button(colors::primary));
 
 	if ($return) return $result; else echo $result;
 }

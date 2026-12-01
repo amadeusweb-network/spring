@@ -163,15 +163,15 @@ function replaceOpusSnippets($html) {
 	$path = AMADEUSWWWPATH . 'opus/';
 	if (!disk_is_dir($path)) {
 		$msg = '<b>opus folder missing</b>: ' . $path . BRNL;
-		if (!contains($html, $msg)) $html = bootstrapAndUX::colouredDiv($msg, bootstrapAndUX::warning, 'opus-folder') . $html;
+		if (!contains($html, $msg)) $html = colors::div($msg, colors::warning, 'opus-folder') . $html;
 		return $html;
 	} else if (!disk_file_exists($fols = $path . '_macros.txt')) {
 		$msg = '<b>opus folder list missing</b>: ' . $fols . BRNL;
-		if (!contains($html, $msg)) $html = bootstrapAndUX::colouredDiv($msg, bootstrapAndUX::warning, 'opus-list') . $html;
+		if (!contains($html, $msg)) $html = colors::div($msg, colors::warning, 'opus-list') . $html;
 		return $html;
 	}
 	$fols = textToList(disk_file_get_contents($fols));
-	//$html = bootstrapAndUX::colouredDiv(implode(', ', $fols), bootstrapAndUX::info, 'opus-items') . $html;
+	//$html = colors::div(implode(', ', $fols), colors::info, 'opus-items') . $html;
 	foreach ($fols as $fol) {
 		if (!contains($html, '-' . $fol . '-opus%')) continue;
 		foreach (_skipExcludedFiles(disk_scandir($path . $fol), 'home', 'png') as $file) {
@@ -224,7 +224,7 @@ function textBoxWithCopyOnClick($title, $value, $label = false, $icon = '') {
 function processCtaShortcode($html) {
 	return replaceItems($html, [
 		'[cta-link]' => '<a href="',
-		'[cta-delimiter]' => bootstrapAndUX::toButtons(VARCTAONLY . 'BTNSITE">'),
+		'[cta-delimiter]' => buttons::toButtons(VARCTAONLY . 'BTNSITE">'),
 		'[/cta-link]' => '</a>',
 		'[cta]' => '<div class="video-container google-video"><iframe src="',
 		'[/cta]' => VARCTAONLY . '" title="AW Spring Engage" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" allow="autoplay"></iframe></div>',

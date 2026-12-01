@@ -3,7 +3,7 @@ function bool_r(bool $value) {
 	return ($value ? 'true (yes)' : 'false (no)') . ' type: bool';
 }
 
-function is_local() { return variable(site::local); }
+function is_local() { return variable('local'); } //TODO: error with sitepath in wildcard flow
 function is_live() { return !is_local(); }
 
 function is_spring() { return contains(SITEPATH, 'spring'); }
