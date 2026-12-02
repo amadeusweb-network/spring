@@ -1,7 +1,6 @@
 <?php
 DEFINE('SKIPBOOTSTRAP', true);
 include_once __DIR__ . '/entry.php';
-domain::includeAll();
 
 $site = DEFINED('SITEINFO') ? SITEINFO : [
 	'name' => isset($_GET['name']) ? $_GET['name'] : explode('.', $_SERVER['HTTP_HOST'])[0],
@@ -9,6 +8,12 @@ $site = DEFINED('SITEINFO') ? SITEINFO : [
 ];
 
 $rootPath = realpath(__DIR__ . '/../') . '/';
+
+$folder = isset($site['folder']) ? $site['folder'] : false;
+if ($folder)
+	DEFINE('SITEPATH', $rootPath . $folder . '/' . $site['name']);
+
+domain::includeAll();
 
 if (!isset(domain::$all[$site['domain']])) {
 	echo 'Unknown Domain: <b>' . $site['domain'] . '</b><br /><br />Domains:<pre>';
@@ -19,7 +24,6 @@ if (!isset(domain::$all[$site['domain']])) {
 $domain = domain::$all[$site['domain']];
 $domain::$currentName = $site['name'];
 
-$folder = isset($site['folder']) ? $site['folder'] : false;
 if (!$folder && count($domain->subFolders)) {
 	$fol = $rootPath . $domain->folder;
 	$found = false;
@@ -34,7 +38,8 @@ if (!$folder && count($domain->subFolders)) {
 	$folder = $domain->folder . $domain->siteFolder;
 }
 
-define('SITEPATH', $rootPath . $folder . domain::$currentName);
+if (!DEFINED('SITEPATH'))
+	define('SITEPATH', $rootPath . $folder . '/' . domain::$currentName);
 
 if (DEFINED('SKIPBOOTSTRAP'))
 	before_bootstrap();

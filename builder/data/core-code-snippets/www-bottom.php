@@ -1,9 +1,6 @@
 <?php
 doToBuffering(1);
 
-echo getSnippet('links', CORESNIPPET);
-echo cbCloseAndOpen(cssUX::container);
-
 printH1InDivider('Our Domains');
 echo getLink('Domain Health', replaceNetworkUrls('%urlOf-spring%') . 'health/domains/', buttons::buttonLarge(colors::danger, buttons::space));
 echo getLink('All Projects', replaceNetworkUrls('%urlOf-root%') . 'projects/', buttons::buttonLarge(colors::warning, buttons::space));
