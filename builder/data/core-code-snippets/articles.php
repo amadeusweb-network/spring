@@ -25,8 +25,8 @@ foreach ($sheet->rows as $item) {
 
 	$link = $url . $relPath . '/';
 
-	$base = $site && DEFINED('NETWORKPATH')
-		? NETWORKPATH . '/' . $site . '/'
+	$base = $site
+		? ALLSITESROOT . '/' . $site . '/'
 		: ($section ? SITEPATH . '/' : NODEPATH . '/');
 
 	$file = $base

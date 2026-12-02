@@ -1,7 +1,7 @@
 <?php
 class domain {
+	const Always = false;
 	const OnlyThis = 'only-this';
-	const SkipList = 'skip-list';
 
 	/**
 	 * @return domain Cast the domain
@@ -46,6 +46,11 @@ class domain {
 
 		if (self::$current)
 			self::$current->isCurrent = true;
+
+		if (self::isDebugging(5)) showDebugging('domains', [
+			'known' => array_keys(self::$known),
+			'all' => array_keys(self::$all),
+		], PleaseDie);
 	}
 
 	function getSitesOf($folder = '') {
@@ -137,10 +142,10 @@ class domain {
 		$last = textUtil::last($key); //do before making windows safe
 		$key = textUtil::windowsSafe($key);
 
-		//showDebugging('domain::add()', [$path, $key]);
 		$match = $path && contains($path, $key); //doesnt handle substring collision
+		//showDebugging('domain::add()', [$path, $key, $match ? 'match' : 'no match']);
 
-		if ($skipRule && $skipRule != self::SkipList && !$match && !DEFINED('ALLSITENAME')) return;
+		if ($skipRule && $skipRule != self::OnlyThis && !$match && !DEFINED('ALLSITENAME')) return;
 
 		if ($match && !self::$current) {
 			self::$current = $item;
@@ -149,14 +154,17 @@ class domain {
 		}
 
 		$item->hasRule = is_string($skipRule);
-		if ($skipRule == self::SkipList) $item->skip = true;
 		if ($skipRule == self::OnlyThis) $item->only = true;
 
 		self::$lastKey = $last;
 		self::$known[$last] = $item;
 
 		if (self::$skipRest) return;
-		self::$all[$last] = $item;
+
+		$keep = !$item->only || ($item->only && $match);
+		if ($keep)
+			self::$all[$last] = $item;
+
 		if ($match && $item->skip) self::$skipRest = true;
 	}
 

@@ -8,7 +8,7 @@ function network_menu($renderFn = false) {
 
 	$all = [];
 	$domains = variableOr('domains-to-loop', domain::$all);
-	$show = variable('show-loop-only') ? $domains : ($wantsRender ? [domain::$current] : domain::$known);
+	$show = $wantsRender ? [domain::$current] : domain::$known;
 	foreach ($show as $d) {
 		$item = domain::cast($d);
 		if ($wantsRender && !$item->isCurrent && $item->only) continue;

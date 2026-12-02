@@ -10,8 +10,11 @@ $site = DEFINED('SITEINFO') ? SITEINFO : [
 $rootPath = realpath(__DIR__ . '/../') . '/';
 
 $folder = isset($site['folder']) ? $site['folder'] : false;
-if ($folder)
-	DEFINE('SITEPATH', $rootPath . $folder . '/' . $site['name']);
+if ($folder) {
+	$path = $rootPath . $folder . '/' . $site['name'];
+	if (is_dir($path . '/www')) $path .= '/www';
+	DEFINE('SITEPATH', $path);
+}
 
 domain::includeAll();
 
