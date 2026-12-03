@@ -164,3 +164,23 @@ class search {
 		return $result;
 	}
 }
+
+class assistant {
+	const NoSpeech = 'no-speech';
+
+	static function speechUI() {
+		if (variable(self::NoSpeech)) return;
+		echo disk_file_get_contents(AMADEUSSITEROOT . 'assets/assistant/speech-ui.html');
+	}
+
+	static function speechIncludes() {
+		if (variable(self::NoSpeech)) return;
+		echo NEWLINE . '	<!-- AmadeusWeb.in Spring Assistant -->';
+		$ver = '?v=3.0-on-3-dec-2026';
+		$base = replaceNetworkUrls('%urlOf-spring%assets/assistant/');
+		cssTag($base . 'assistant.css' . $ver);
+		scriptTag($base . 'textToSpeech.js' . $ver);
+		scriptTag($base . 'speakable.js' . $ver);
+
+	}
+}

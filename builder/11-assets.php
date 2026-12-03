@@ -206,6 +206,7 @@ function styles_and_scripts() {
 
 	if (variable(VARMediakit))
 		cssTag(getSiteUrl(SITESPRING) . 'assets/mediakit.php' . variable(VARMediakit));
+	assistant::speechIncludes();
 }
 
 class mediakit {

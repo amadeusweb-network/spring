@@ -338,6 +338,7 @@ function render() {
 	if (!$embed) {
 		if (function_exists('pollenAt')) pollenAt('embed');
 		if (function_exists('after_file')) after_file();
+		assistant::speechUI();
 		if (isset($sectionExt)) {
 			variable('file', $sectionFWE . $sectionExt);
 			pageMenu($sectionFWE . $sectionExt);
