@@ -147,7 +147,8 @@ class domain {
 
 		if ($skipRule && $skipRule != self::OnlyThis && !$match && !DEFINED('ALLSITENAME')) return;
 
-		if ($match && !self::$current) {
+		//let it be the last matching one
+		if ($match) {
 			self::$current = $item;
 			if (!DEFINED('NETWORKPATH'))
 				DEFINE('NETWORKPATH', $folder);

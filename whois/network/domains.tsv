@@ -19,10 +19,10 @@ dawn/people/www	https://github.com/amadeusweb-sites/people.git
 dawn/places/www	https://github.com/actionparty-in/www.git
 dawn/places/india/tamilnadu/www	https://github.com/amadeusweb-tn/www.git
 
-businesses/aztras/www	
-movements/joy/www	
-movements/peace/www	
-movements/spanda/www	
-
 businesses/www	https://github.com/amadeusweb-sites/businesses.git
 movements/www	https://github.com/amadeusweb-sites/movements.git
+
+businesses/aztras/www	https://github.com/amadeusweb-members/aztras.git
+movements/joy/www	https://github.com/amadeusweb-sites/joy.git
+movements/peace/www	https://github.com/amadeusweb-sites/peace.git
+movements/spanda/www	https://github.com/amadeusweb-members/spanda.git

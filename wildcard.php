@@ -18,13 +18,13 @@ if ($folder) {
 
 domain::includeAll();
 
-if (!isset(domain::$all[$site['domain']])) {
+if (!isset(domain::$known[$site['domain']])) {
 	echo 'Unknown Domain: <b>' . $site['domain'] . '</b><br /><br />Domains:<pre>';
 	print_r(array_keys(domain::$all));
 	die('</pre>');
 }
 
-$domain = domain::$all[$site['domain']];
+$domain = domain::$known[$site['domain']];
 $domain::$currentName = $site['name'];
 
 if (!$folder && count($domain->subFolders)) {

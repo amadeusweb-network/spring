@@ -147,6 +147,8 @@ if (disk_file_exists($cms = SITEPATH . '/cms.php'))
 
 if (defined('NETWORKPATH') && disk_file_exists($ntk = NETWORKPATH . '/network.php'))
 	disk_include_once($ntk);
+else if (disk_file_exists($ntk = ALLSITESROOT . domain::$current->folder . 'www/network.php'))
+	disk_include_once($ntk);
 
 if (hasPageParameter('embed')) variable('embed', true);
 
