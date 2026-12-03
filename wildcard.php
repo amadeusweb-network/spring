@@ -44,6 +44,8 @@ if (!$folder && count($domain->subFolders)) {
 if (!DEFINED('SITEPATH'))
 	define('SITEPATH', $rootPath . $folder . '/' . domain::$currentName);
 
+domain::resetCurrent(SITEPATH);
+
 if (DEFINED('SKIPBOOTSTRAP'))
 	before_bootstrap();
 

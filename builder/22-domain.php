@@ -137,6 +137,28 @@ class domain {
 
 	static $lastKey;
 
+	static function resetCurrent($path) {
+		self::$current = null;
+
+		foreach (self::$known as $key => $item) {
+			$item->isCurrent = false;
+			if (contains($path, $item->key)) {
+				self::$current = $item;
+				self::$currentName = $key;
+			}
+		}
+
+		if (!self::$current && count(self::$all))
+			self::$current = self::$all[self::$currentName = array_keys(self::$all)[0]];
+
+		if (self::$current) {
+			self::$current->isCurrent = true;
+
+			unset(self::$all[self::$currentName]);
+			self::$all = array_merge([self::$currentName => self::$current], self::$all);
+		}
+	}
+
 	static function add(string $key, string $folder, bool | string $skipRule, domain $item) {
 		$path = DEFINED('ALLSITENAME') ? ALLSITENAME : (DEFINED('SITEPATH') ? SITEPATH : false);
 		$last = textUtil::last($key); //do before making windows safe
